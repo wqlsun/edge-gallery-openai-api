@@ -70,6 +70,17 @@ android {
   }
 }
 
+// Exclude conflicting META-INF files from Netty/Ktor dependencies
+androidComponents {
+  onVariants(selector().all()) { variant ->
+    variant.packaging.resources.excludes.apply {
+      add("META-INF/INDEX.LIST")
+      add("META-INF/DEPENDENCIES")
+      add("META-INF/io.netty.versions.properties")
+    }
+  }
+}
+
 dependencies {
   implementation(libs.androidx.core.ktx)
   implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -121,6 +132,11 @@ dependencies {
   debugImplementation(libs.androidx.ui.test.manifest)
   ksp(libs.moshi.kotlin.codegen)
   implementation(libs.mlkit.genai.prompt)
+  implementation(libs.ktor.server.core)
+  implementation(libs.ktor.server.netty)
+  implementation(libs.ktor.server.content.negotiation)
+  implementation(libs.ktor.serialization.kotlinx.json)
+  implementation(libs.ktor.server.cors)
 }
 
 protobuf {

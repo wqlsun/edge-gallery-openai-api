@@ -194,6 +194,7 @@ constructor(
   private val lifecycleProvider: AppLifecycleProvider,
   private val customTasks: Set<@JvmSuppressWildcards CustomTask>,
   @ApplicationContext private val context: Context,
+  private val llmInferenceService: com.google.ai.edge.gallery.api.service.LlmInferenceService,
 ) : ViewModel() {
   private val externalFilesDir = context.getExternalFilesDir(null)
   protected val _uiState = MutableStateFlow(createEmptyUiState())
@@ -1019,6 +1020,9 @@ constructor(
             )
         }
 
+        // Sync tasks to HTTP API service
+        llmInferenceService.setTasks(curTasks)
+
         // Process pending downloads.
         processPendingDownloads()
 
@@ -1042,6 +1046,8 @@ constructor(
           tasksByCategory = groupTasksByCategory(),
         )
     }
+    // Sync tasks to HTTP API service
+    llmInferenceService.setTasks(curTasks)
   }
 
   fun setAppInForeground(foreground: Boolean) {
